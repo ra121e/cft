@@ -1,4 +1,5 @@
 import os
+import math
 
 m = 88044978735773602913395349457408066612245192322881563734438993831688084200491
 s0 = 4452065008288242560629390669208864932242141417756588067313178112477164149842
@@ -14,6 +15,7 @@ a = d1 * inv_d0 % m
 c = s1 - a * s0 % m
 inv_a = pow(a, -1, m)
 key = (a * s2 + c) % m
+flag_int = ct ^ key
 
 print(f"d1 = {d1}")
 print(f"d0 = {d0}")
@@ -21,3 +23,4 @@ print(f"inv_d0 = {inv_d0}")
 print(f"a = {a}")
 print(f"c = {c}")
 print(f"key = {key}")
+print(f"flag_int = {flag_int}")
