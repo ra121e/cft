@@ -11,11 +11,14 @@ d1 = s2 - s1
 d0 = s1 - s0
 
 inv_d0 = pow(d0, -1, m)
-a = d1 * inv_d0 % m
-c = s1 - a * s0 % m
+a = (d1 * inv_d0) % m
+c = (s1 - a * s0) % m
 inv_a = pow(a, -1, m)
 key = (a * s2 + c) % m
 flag_int = ct ^ key
+flag = flag_int.to_bytes(
+	(flag_int.bit_length() + 7) // 8,
+	"big")
 
 print(f"d1 = {d1}")
 print(f"d0 = {d0}")
@@ -24,3 +27,4 @@ print(f"a = {a}")
 print(f"c = {c}")
 print(f"key = {key}")
 print(f"flag_int = {flag_int}")
+print(f"FLAG = {flag.decode()}")
