@@ -10,7 +10,7 @@ d1 = s2 - s1
 d0 = s1 - s0
 
 inv_d0 = pow(d0, -1, m)
-a = d1 * inv_d0
+a = d1 * inv_d0 % m
 
 print(f"d1 = {d1}")
 print(f"d0 = {d0}")
