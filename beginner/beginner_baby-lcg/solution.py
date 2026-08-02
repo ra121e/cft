@@ -11,8 +11,13 @@ d0 = s1 - s0
 
 inv_d0 = pow(d0, -1, m)
 a = d1 * inv_d0 % m
+c = s1 - a * s0 % m
+inv_a = pow(a, -1, m)
+key = (a * s2 + c) % m
 
 print(f"d1 = {d1}")
 print(f"d0 = {d0}")
 print(f"inv_d0 = {inv_d0}")
 print(f"a = {a}")
+print(f"c = {c}")
+print(f"key = {key}")
